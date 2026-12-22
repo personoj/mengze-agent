@@ -1,0 +1,59 @@
+.result-eyebrow{flex-wrap:wrap;gap:12px}
+.result-eyebrow button{font-size:var(--t13,13px);color:var(--tea)}
+.result-eyebrow .kicker>span{font-weight:400;color:var(--muted);letter-spacing:0}
+.shelf{display:flex;gap:10px;align-items:stretch;justify-content:space-evenly;position:relative;margin-top:21px;isolation:isolate;min-height:202px;border-radius:15px;overflow:hidden;background:radial-gradient(ellipse at 39% 78%,#fffdf0 5%,transparent 72%),linear-gradient(124deg,#e3ecdf,#f6f5e8 53%,#eef0df 54%,#f5f3e4 65%,#e2ebdf)}
+.shelf:before{content:'';position:absolute;bottom:0;left:0;width:100%;height:80px;background:linear-gradient(#d4dac9,#e8eadc 28%,#f7f5e9 32%,#edead6 33%,#fcfbf5 37%,#f5f6ed 38%,#fbfbf6 76%);box-shadow:0 -2px 9px #78735112;z-index:-1}
+.shelf:after{position:absolute;inset:0;content:'';border:1px solid #3653380e;z-index:-1;border-radius:15px;background:repeating-linear-gradient(112deg,transparent 0,transparent 4px,#65672209 5px,transparent 6px)}
+.shelf.many{justify-content:flex-start;overflow:auto;padding-inline:12px}
+.shelf-unit{position:relative;display:flex;flex:1 1 0;flex-direction:column;min-width:107px;justify-content:flex-end;gap:0;padding:18px 0 12px}
+.shelf-unit .pouch{height:115px;flex:none;transform:rotate(-4deg);margin-top:3px;transition:transform .38s cubic-bezier(.25,.7,.16,1);animation:unpack .6s cubic-bezier(.19,.83,.28,1.14) var(--delay) backwards;transform-origin:50% 94%}
+.shelf-unit:nth-child(2) .pouch{transform:translateY(-1px) rotate(1deg)}
+.shelf-unit:nth-child(3) .pouch{transform:rotate(4deg)}
+.shelf-unit:hover .pouch,.shelf-unit:focus-visible .pouch{transform:translateY(-5px) scale(1.1)}
+.shelf-flag{display:inline-flex;align-items:center;gap:4px;font-size:var(--t12,12px);font-weight:550;color:#206e56;position:absolute;top:15px;right:clamp(6px,1.32vw,22px);border:1px solid #a6cdb3;transform:rotate(5deg);background:#f6faed;border-radius:6px;line-height:1.42;padding:3px 6px;animation:sign .45s ease-out calc(.55s + var(--delay)) backwards;z-index:1}
+.late .shelf-flag{color:#a94c1f;background:#fff4e7;border-color:#ddb28d}
+.shelf-slip{display:flex;position:relative;flex-direction:column;align-items:center;gap:1px;font-size:var(--t13,13px);margin-top:7px;color:var(--ink2)}
+.shelf-slip>span{display:flex;align-items:center;gap:6px}
+.shelf-slip s,.shelf-slip svg{color:#7b8a7f}
+.shelf-slip b{color:var(--deep);font-size:var(--t16,16px)}
+.late .shelf-slip b{color:#ad5924}
+.nexus h2.delivery-delta{display:flex;align-items:baseline;flex-wrap:wrap;text-wrap:balance}
+.shelf-ledger{display:flex;justify-content:space-around;text-align:center;gap:8px;margin:21px 0 18px}
+.shelf-ledger>div{flex:1}
+.shelf-ledger>div+div{border-left:1px solid var(--line)}
+.shelf-ledger>div>span{display:block;font-size:var(--t12,12px);color:var(--muted)}
+.shelf-ledger b{font-size:18px;line-height:1.7;font-weight:550;font-variant-numeric:tabular-nums}
+.shelf-plain{padding:26px 22px;background:var(--bg);margin:26px 0;display:flex;gap:24px;border-radius:14px}
+.purchase-clue{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 9px;padding:12px 0 20px;border-top:1px solid #ffffff38;font-size:var(--t13,13px);margin-top:-4px}
+.purchase-clue>button{color:#d6ede4}
+.purchase-clue>button:hover{color:#fff}
+.purchase-clue button.replay{background:#c0eedb1a;color:#eef6dc}
+.purchase-clue button.replay:hover,.purchase-clue button.replay.playing{background:#c0eedb30;color:#fff}
+.result-next .path-cta{padding-bottom:25px}
+.result-next .lesson{gap:5px;padding:21px 24px}
+.result-next .handoff-link b{margin-top:7px;font-size:var(--t16,16px)}
+.result-next .handoff-link p{font-size:var(--t13,13px)}
+@keyframes unpack{0%{opacity:0;transform:translateY(-14px) rotate(-8deg) scale(.85)}65%{opacity:1}}
+@keyframes sign{from{opacity:0;transform:rotate(18deg) scale(1.45)}80%{transform:rotate(5deg) scale(.94)}}
+@media(max-width:1040px){
+ .shelf-flag{top:10px;right:9px}
+ .shelf-unit .pouch{height:108px}
+ .shelf{gap:0}
+}
+@media(max-width:760px){
+ .shelf{min-height:176px;margin-top:15px}
+ .shelf-unit .pouch{height:95px}
+ .shelf-unit{min-width:88px;padding-top:19px}
+ .shelf-slip{font-size:12px}
+ .shelf-slip>span{gap:3px}
+ .shelf-slip b{font-size:14px}
+ .shelf-flag{right:6px;top:9px;font-size:10px;padding:2px 4px;gap:3px}
+ .shelf-flag svg{width:11px;height:11px}
+ .shelf:before{height:73px}
+ .shelf-ledger{gap:4px;margin:17px 0}
+ .shelf-ledger>div>span{font-size:11px}
+ .shelf-ledger b{font-size:16px}
+ .shelf-ledger>div:last-child{flex:1.36}
+ .shelf-plain{flex-direction:column}
+ .result-next .lesson{padding:18px 20px}
+}

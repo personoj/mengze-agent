@@ -1,0 +1,66 @@
+import { chromium } from 'playwright'
+import {scene} from '../tools/scene.ts'
+import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+import type {Boot} from '../shared/types.ts'
+const base='http://127.0.0.1:'+(process.env.MENGZE_PORT??12425)
+const browser=await chromium.launch()
+const phone=process.argv[2]==='phone',dir='tmp/utility'+(phone?'-phone':'')
+mkdirSync(dir,{recursive:true})
+try {
+ const page=await browser.newPage({viewport:phone?{width:390,height:844}:{width:1366,height:768},locale:'zh-CN'})
+ const b=await scene(page.request,'before',base)
+ await page.addInitScript(key=>localStorage.setItem('mz-current',key),b.id)
+ page.setDefaultTimeout(6000)
+ const errors:string[]=[]
+ page.on('pageerror',e=>errors.push(e.message.slice(0,120)))
+ const snap=async(s:string,time=580)=>{
+  await page.waitForTimeout(time)
+  await page.screenshot({path:dir+'/'+s+'.png'})
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+ }
+ const click=async(name:string)=>page.getByRole('button',{name,exact:true}).first().click()
+ await page.goto(base)
+ await page.locator('.home-ask input').fill('城南物流园的厂房和用电接得住长澜冷链吗？')
+ await page.locator('.home-ask input').press('Enter')
+ await page.locator('.investigation').waitFor()
+ await snap('ask',310)
+ await page.locator('.query-source,.utilities-card').first().waitFor({timeout:16000})
+ await snap('tools',400)
+ await page.locator('.utilities-card').first().waitFor({timeout:24000})
+ await snap('answer',1400)
+ assert.match(await page.locator('.utility-pair').first().innerText(),/550/)
+ await page.locator('.turn-text .cited-number').filter({hasText:'550'}).first().click()
+ await page.locator('.claim-calc').waitFor()
+ await snap('citation')
+ assert.match(await page.locator('.claim-calc').innerText(),/1,400.*850.*550/)
+ await page.locator('.claim-check .fact-row').last().click()
+ await snap('proof')
+ await click('关闭')
+ await click('关闭')
+ await click('调整条件')
+ await page.locator('.utility-tune').scrollIntoViewIfNeeded()
+ await page.getByLabel('试算数值').fill('700')
+ await snap('tune')
+ assert.match(await page.locator('.utility-pair').first().innerText(),/150/)
+ await click('按此条件追问')
+ await page.locator('.hypothesis').waitFor({timeout:35000})
+ await page.waitForSelector('.veil',{state:'hidden'})
+ await snap('condition',1300)
+ await page.locator('.tool-trail summary').first().click()
+ const p=await page.locator('.tool-steps').first().innerText()
+ assert.match(p,/700/)
+ await click('交办核实')
+ await page.locator('.sheet').waitFor()
+ await snap('delegate')
+ await click('加入行动簿')
+ await page.locator('.task-detail').waitFor()
+ await snap('filed')
+ const r=await (await page.request.get(base+'/api/state?book='+b.id)).json() as Boot
+ const task=r.book.actions.at(-1)!
+ assert.equal(task.org,'frost')
+ assert.equal(r.book.facts.length,b.facts.length)
+ assert.equal(r.book.inquiries.at(-1)!.turns.at(-1)!.plan?.needPower,700)
+ assert.deepEqual(errors,[])
+ console.log('verified',task.org,task.title)
+}finally{await browser.close()}

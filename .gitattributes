@@ -1,0 +1,17 @@
+* text=auto
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+*.html text eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.wav binary
+*.woff2 binary
+*.webp binary
+*.webm binary
+*.mp4 binary
+*.ico binary
+*.cs text eol=crlf

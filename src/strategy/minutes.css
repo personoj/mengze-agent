@@ -1,0 +1,114 @@
+:root{color-scheme:light;--jade:#106351;--pine:#163e35;--muted:#566e66;--line:#d9e4d9;--song:'Songti SC',SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0 auto;background:linear-gradient(137deg,#f7f4e8,#eff3eb 51%);font:15px/1.77 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:#25443a;padding:clamp(20px,3vw,39px) 1.7vw;max-width:985px;overflow-wrap:anywhere}
+h1,h2,p,ol{margin:0}
+main,.appendix{background:#fffefa;box-shadow:0 14px 56px #29412a0a;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(123deg,#faf9f1,#f5f2de 61%,#e9efdb);padding:26px 43px 20px;border-bottom:1px solid #d5dfd2}
+.brand,.kind,footer,.moved,.source-head,li,.number,.refs{display:flex;align-items:center;gap:13px}
+.brand{font-weight:630;font-size:18px;letter-spacing:.1em;gap:9px;color:var(--jade)}
+.brand span{color:#945322;letter-spacing:.03em;font-size:12px;border-radius:5px;font-weight:480;padding:1px 9px;background:#f9ead3;margin-left:5px}
+header h1{font:720 34px/1.45 var(--song);color:var(--pine);letter-spacing:.015em;margin:7px 0;max-width:72%;text-wrap:balance}
+.water{position:absolute;z-index:-1;right:0;bottom:-3px;max-width:62%;width:575px;height:auto}
+.date{font-size:13px;color:#52695b}
+.main,.appendix{padding:24px 43px 25px}
+.subject{font:640 21px/1.63 var(--song);text-wrap:pretty;color:var(--pine);margin-bottom:18px}
+.moved{background:linear-gradient(113deg,#e7f1e8,#f1f5e9);border-radius:12px;justify-content:space-between;padding:16px 20px;margin-bottom:3px}
+.moved b{color:var(--jade);font-weight:620;font-size:14px}
+.moved small{margin-top:4px;display:block}
+.weave{flex:none;max-width:20%;height:auto}
+p{white-space:pre-line;text-wrap:pretty}
+small{font-size:13px;line-height:1.66;color:var(--muted)}
+a{color:var(--jade);text-decoration-thickness:1px;text-decoration-line:underline;text-underline-offset:4px;text-decoration-color:#98beaa}
+a:hover{color:#884819;background:#f9edcf}
+a:focus-visible{outline:2px solid #e49c4c}
+article{display:flex;gap:32px;padding:19px 0;border-bottom:1px solid var(--line)}
+.number{flex:none;width:55px;flex-direction:column;gap:6px}
+.number i{font:normal 540 34px/1.18 Georgia,serif;color:#1a755e;font-variant-numeric:tabular-nums}
+.number .move{font-size:12px;line-height:1.65;color:var(--jade);background:#eaf3ea;padding:2px 6px;border-radius:5px}
+.number .down{color:#99541f;background:#faeedd}
+.todo{min-width:0;flex:1}
+.kind{gap:9px;flex-wrap:wrap}
+.kind b{font-size:15px;color:var(--jade)}
+.kind em{font-size:12px;color:#647269;padding-left:11px;border-left:1px solid #b4c6b3;line-height:1.25;font-style:normal}
+.kind strong{font-size:14px;color:#254e43;font-weight:540;margin-left:auto}
+h2{font-size:19px;line-height:1.6;font-weight:630;margin:4px 0 2px;color:var(--pine)}
+article p{color:#425d53;font-size:14px}
+.refs{gap:6px;flex-wrap:wrap;margin-top:7px;font-size:12px}
+.refs a{font-variant-numeric:tabular-nums;border-radius:6px;background:#edf2ea;text-decoration:none;min-width:22px;text-align:center;line-height:1.7;padding:1px 6px}
+.refs a:hover{background:#e0ece1;box-shadow:0 0 0 1px #b9cdbb}
+.rule{margin:15px 0 22px;color:#6d7b6d;font-size:12.5px}
+.opinion h2,.source-head h2{font:700 24px/1.6 var(--song)}
+.opinion p{margin:6px 0 11px}
+footer,.source-head{justify-content:space-between;flex-wrap:wrap}
+footer{font-size:13px;line-height:1.45;margin-top:21px;padding-top:19px;border-top:1px solid var(--line);color:var(--muted)}
+.appendix{margin-top:22px}
+.source-head{margin-bottom:13px}
+.appendix a{font-size:13px}
+ol{list-style:none;padding:0}
+li{font-size:13px;padding:13px 3px;align-items:baseline;scroll-margin-top:20px;border-top:1px solid var(--line)}
+li:target{background:#faf2db;box-shadow:0 0 0 5px #faf2db}
+li>div{flex:1;min-width:0}
+li>div>b{margin-right:12px;font-size:14px;color:var(--pine)}
+li span{color:#65796f;font-size:12px}
+li p{margin-top:2px;font-size:13px;color:var(--muted)}
+.ref-num{flex:none;min-width:31px;text-align:center;padding:1px 3px;color:var(--jade);background:#f2f5ec;border-radius:5px;font-weight:580}
+li>a{padding:2px 9px;text-decoration:none;font-weight:bold}
+@media screen and (max-width:640px){
+ body{padding:10px;font-size:14px}
+ header,.main,.appendix{padding:18px 17px}
+ header h1{font-size:26px;max-width:100%}
+ .water{width:290px;max-width:48%;opacity:.71;bottom:0}
+ .date{font-size:12px;max-width:84%}
+ .subject{font-size:18px;margin-bottom:14px}
+ .moved{padding:14px}
+ .moved .weave{display:none}
+ article{gap:9px;padding:17px 0}
+ .number{width:38px;gap:5px}
+ .number i{font-size:24px}
+ .number .move{font-size:10px;white-space:nowrap;padding:0 3px}
+ .kind{gap:6px}
+ .kind strong{font-size:12px;margin-left:0}
+ .kind b{font-size:14px}
+ .kind em{font-size:11px;padding-left:7px}
+ h2{font-size:17px}
+ .refs{gap:4px}
+ footer,small,.rule{font-size:12px}
+ .opinion h2,.source-head h2{font-size:21px}
+ li{gap:7px}
+ .ref-num{min-width:25px}
+ li a{padding:2px}
+}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+ body{padding:0;background:white;font-size:9.4pt;color:#122922;line-height:1.6}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main,.appendix{padding:0;box-shadow:none;border:0;border-radius:0;background:white;overflow:visible}
+ header{padding:5mm 6mm}
+ .brand{font-size:11pt}
+ header h1{font-size:19pt;margin:1mm 0}
+ .date,small{font-size:8.6pt}
+ .main{padding:5mm 1mm 0}
+ .subject{font-size:13pt;margin-bottom:3mm}
+ .moved{padding:3mm 5mm}
+ .moved b{font-size:9pt}
+ article,li,.moved{break-inside:avoid}
+ article{padding:3mm 0;gap:4mm}
+ .number{width:13mm}
+ .number i{font-size:20pt}
+ .number .move,.kind em,.refs{font-size:8pt}
+ .kind b{font-size:10pt}.kind strong{font-size:9pt}
+ .refs{margin-top:1mm}.refs a{padding:0;min-width:auto;background:none}.refs a:before{content:"["}.refs a:after{content:"]"}
+ article p{font-size:9pt}
+ h2{font-size:11pt;margin:.5mm 0;break-after:avoid}
+ .rule{margin:2mm 0 3mm;font-size:8pt}
+ .opinion h2,.source-head h2{font-size:13pt}
+ .opinion p{margin:1.5mm 0}
+ footer{font-size:8pt;margin-top:4mm;padding-top:3mm}
+ .appendix{break-before:page;margin:0}
+ .appendix a{display:none}
+ .source-head{margin-bottom:2mm}
+ li{padding:1.4mm 0}
+ li>div>b{font-size:9pt}
+ li span,li p{font-size:8.3pt;line-height:1.5}
+ li p{margin-top:0}
+}

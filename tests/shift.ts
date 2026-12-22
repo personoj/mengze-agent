@@ -1,0 +1,60 @@
+import { chromium } from 'playwright'
+import { scene } from '../tools/scene.ts'
+import { monitorAudio, startCapture, getSamples } from '../tools/monitor-audio.ts'
+import { mkdirSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const base='http://127.0.0.1:'+(process.env.MENGZE_PORT??12425)
+const browser=await chromium.launch()
+const mobile=process.argv[2]==='mobile'
+const dir='tmp/shift'+(mobile?'-m':'')
+mkdirSync(dir,{recursive:true})
+try{
+ const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:900},locale:'zh-CN',hasTouch:mobile})
+ const b=await scene(page.request,'after',base)
+ const errors:string[]=[]
+ page.on('pageerror',e=>errors.push(e.message.slice(0,120)))
+ await monitorAudio(page)
+ await page.addInitScript(id=>localStorage.setItem('mz-current',id),b.id)
+ const click=async(name:string)=>page.getByRole('button',{name,exact:true}).first().click({timeout:3900})
+ await page.goto(base+'/#cases/pack-case')
+ await page.waitForSelector('.case-page, .cases-page, .case-layout, .paper')
+ await startCapture(page)
+ await click('与上版比较')
+ await page.locator('.studio-audio').waitFor({timeout:4100})
+ const now=Date.now()
+ const shoot=async(name:string)=>{
+   const status=await page.locator('.studio-percent').textContent()
+   console.log(Date.now()-now,name,status)
+   await page.screenshot({path:dir+'/'+name+'.png'})
+ }
+ await page.waitForTimeout(870)
+ await shoot('take')
+ await page.waitForTimeout(800)
+ await shoot('shift')
+ await page.waitForTimeout(1340)
+ await shoot('rest')
+ await click('重听这句')
+ await page.waitForSelector('.quote-focus',{timeout:5200})
+ await page.waitForTimeout(550)
+ await shoot('beforeWords')
+ await page.waitForTimeout(2020)
+ await shoot('words')
+ await page.waitForSelector('.quote-focus',{state:'detached',timeout:9200})
+ await page.waitForTimeout(450)
+ await click('试算')
+ const box=await page.locator('.stock-art.seek').boundingBox()
+ assert.ok(box)
+ await page.mouse.move(box.x+.5*box.width,box.y+box.height*.54)
+ await page.mouse.down()
+ await page.mouse.move(box.x+.695*box.width,box.y+box.height*.54,{steps:19})
+ await page.mouse.up()
+ await page.waitForTimeout(260)
+ await shoot('dragged')
+ assert.match(await page.locator('.studio-percent').innerText(),/70%/)
+ await click('回到已确认的记录')
+ await page.waitForTimeout(720)
+ assert.match(await page.locator('.studio-percent').innerText(),/50%/)
+ const length=await getSamples(page,dir+'/demo.pcm')
+ console.log('tested clocked replay, dragging and non-persistence',length)
+ assert.deepEqual(errors,[])
+}finally{await browser.close()}

@@ -1,0 +1,92 @@
+import {chromium} from 'playwright'
+import {scene} from '../tools/scene.ts'
+import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+import type {Boot} from '../shared/types.ts'
+
+const base='http://127.0.0.1:'+(process.env.MENGZE_PORT??12425)
+const dir='tmp/choices/'+(process.argv[2]??'initial')
+mkdirSync(dir,{recursive:true})
+const width=Number(process.argv[3]??1366),height=Number(process.argv[4]??768)
+const browser=await chromium.launch()
+try{
+ const page=await browser.newPage({viewport:{width,height},locale:'zh-CN',timezoneId:'Asia/Shanghai'})
+ const errors:string[]=[]
+ page.on('pageerror',e=>errors.push(e.message.slice(0,160)))
+ page.setDefaultTimeout(5600)
+ const b=await scene(page.request,'before',base,'委托与更正')
+ await page.addInitScript(k=>localStorage.setItem('mz-current',k),b.id)
+ const state=async()=>((await (await page.request.get(base+'/api/state?book='+b.id)).json()) as Boot).book
+ const button=(name:string)=>page.locator('[role=dialog] button:visible,.app:not([inert]) button:visible').and(page.getByRole('button',{name})).first()
+ const click=(name:string)=>button(name).click()
+ const say=async(words:string)=>{
+   const field=page.locator('.home-ask input')
+   await field.fill(words)
+   await field.press('Enter')
+ }
+ const shot=async(label:string,delay=485)=>{
+   await page.waitForTimeout(delay)
+   await page.mouse.move(4,4)
+   await page.screenshot({path:dir+'/'+label+'.png'})
+   const {width,screen,bad}=await page.evaluate(()=>{
+     const panel=document.querySelector('[role=dialog]')
+     return {width:document.documentElement.scrollWidth,screen:innerWidth,bad:[...document.querySelectorAll('.bench-input,.order-footnote,.hero-actions,.sum-total,.arithmetic,.slot-row')].filter(el=>el.scrollWidth>el.clientWidth+6).map(el=>el.className)}
+   })
+   assert.equal(width,screen)
+   assert.deepEqual(bad,[])
+ }
+ await page.goto(base+'/#today')
+ await page.locator('.commission').waitFor()
+ await shot('initial')
+ await say('为什么是一千八百吨？')
+ await page.locator('.decision-paper').waitFor()
+ await shot('why',1050)
+ assert.match(await page.locator('.sum-total').textContent()??'',/1,800/)
+ await click('原估')
+ assert.equal(await page.locator('.bench-rate b').textContent(),'80%')
+ await page.locator('.bench-input input').fill('600')
+ assert.equal(await page.locator('.bench-rate b').textContent(),'50%')
+ assert.match(await page.locator('.bench-summary').textContent()??'',/还差 1,200/)
+ await page.keyboard.press('Escape')
+ await say('单月可转600吨')
+ await page.locator('.bench-summary.short').waitFor()
+ assert.match(await page.locator('.bench-summary').textContent()??'',/月度|12 个/)
+ await shot('monthly')
+ await page.keyboard.press('Escape')
+ await say('我有新纪要，先按 600 吨试算')
+ await page.locator('.decision-paper').waitFor()
+ await shot('scenario',1070)
+ assert.equal(await page.locator('.bench-rate b').textContent(),'50%')
+ assert.equal((await state()).rev,b.rev)
+ await click('暂缓约谈')
+ await click('确认暂缓')
+ await page.locator('.hero-actions .hold-order').filter({hasText:'恢复约谈'}).waitFor()
+ await shot('paused')
+ await page.reload()
+ await page.locator('.hero-actions .hold-order').filter({hasText:'恢复约谈'}).waitFor()
+ await say('先恢复约谈')
+ await page.locator('.pause-paper .btn.solid').click()
+ await page.locator('.hero-actions .hold-order').waitFor({state:'hidden'})
+ await say('改成2000吨呢')
+ await page.locator('.bench-rate b').waitFor()
+ assert.equal(await page.locator('.bench-rate b').textContent(),'73.3%')
+ await shot('enough',1020)
+ await click('用纪要补证')
+ await page.getByLabel('纪要名称').fill('走访纪要甲')
+ await page.getByLabel('纪要原文').fill('上月能转2000吨。')
+ assert.ok(await button('确认入库并重算').isDisabled())
+ await page.getByLabel('纪要原文').fill('未来一年能转回本地600吨。')
+ assert.ok(await button('确认入库并重算').isDisabled())
+ await page.getByLabel('纪要原文').fill('未来一年能转回本地2000吨。')
+ await shot('minute')
+ await click('确认入库并重算')
+ await page.locator('.studio,.change-card').first().waitFor()
+ await shot('changed',3250)
+ const now=await state(),q=now.inquiries.find(z=>z.id==='pack-case')!
+ assert.equal(q.versions.length,2)
+ assert.equal(q.versions[1].verdict,'prepare')
+ assert.equal(now.actions.find(t=>t.inquiry==='pack-case'&&t.kind==='meet')!.status,'open')
+ assert.equal(now.facts.findLast(f=>f.org==='hechuan'&&f.metric==='open')?.trust,'reported')
+ assert.deepEqual(errors,[])
+ console.log('why, monthly, scenario, hold, resume, alternate 2000, corrected minutes OK',q.versions[1].load)
+}finally{await browser.close()}

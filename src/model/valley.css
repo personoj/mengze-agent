@@ -1,0 +1,91 @@
+.valley{border:1px solid #d6e2d5;border-radius:15px;overflow:hidden;background:#fbfcf8;isolation:isolate}
+.valley-frame{aspect-ratio:1000/226;position:relative;overflow:hidden;background:#edf3e3}
+.valley-paint,.valley-paint>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.valley-paint{animation:rise-land .59s both}
+.valley-caption{font-size:var(--t11,11px);color:#525f56;font-weight:500;position:absolute;right:12px;top:9px}
+@keyframes rise-land{from{opacity:.62;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.valley-focus{position:absolute;inset:0 auto 0 0;width:33.3333%;transition:transform .6s cubic-bezier(.23,.72,.2,1);pointer-events:none}
+.valley-focus:before{position:absolute;content:'';inset:0 -230%;background:radial-gradient(ellipse 9% 88% at 50% 94%,#fff5a624,transparent),linear-gradient(90deg,#18463518 0%,#18463518 38%,transparent 45%,transparent 55%,#18463518 62%,#18463518)}
+.valley-areas,.section-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.valley-areas{position:absolute;inset:0}
+.valley-areas button{border-radius:0;transition:box-shadow .28s}
+.valley-areas button:hover{box-shadow:inset 0 -32px 34px -23px #ecffe4bf}
+.section-choices{position:relative;isolation:isolate}
+.section-choices button{height:51px;gap:12px;font-size:var(--t13,13px);font-weight:400;color:var(--muted);transition:color .28s ease}
+.section-choices button b{font-size:var(--t16,16px);font-weight:650;color:var(--ink);transition:color .32s ease}
+.section-choices button.on,.section-choices button.on b{color:var(--tea)}
+.section-choices button:hover{color:var(--tea)}
+.valley-indicator{position:absolute;width:33.33333%;height:100%;top:0;left:0;background:#e7f2e8;transition:transform .48s cubic-bezier(.24,.64,.22,1);z-index:-1;box-shadow:inset 0 -2px 0 #147362}
+.valley-indicator:before{content:'';display:block;position:absolute;top:-9px;left:50%;margin-left:-9px;clip-path:polygon(0 100%,50% 0,100% 100%);height:10px;width:18px;background:#e7f2e8}
+.section-boat{animation:haul 76s linear -21s infinite}
+.section-lorry{animation:runs 24s linear -4s infinite}
+.section-lorry.l1{animation-delay:-15s;animation-duration:27s}
+.section-lorry.l2{animation-delay:-17.8s;animation-duration:20s}
+.section-birds{animation:flight 37s linear -9s infinite}
+.swift{transform-origin:center;transform-box:fill-box;animation:beat-wing .95s ease-in-out infinite alternate}
+.swift-1,.swift-3{animation-delay:-.4s}
+.swift-2,.swift-5{animation-delay:-.66s}
+@keyframes beat-wing{to{transform:scaleY(-.7)}}
+@keyframes runs{from{transform:translate(-29px,156px)}to{transform:translate(1000px,156px)}}
+@keyframes haul{from{transform:translate(-92px,210px)}to{transform:translate(1120px,210px)}}
+@keyframes flight{0%{transform:translate(-17px,18px)}44%{transform:translate(436px,44px)}68%{transform:translate(692px,24px)}100%{transform:translate(1055px,33px)}}
+.study-sheet .sheet-top{padding-block:19px}
+.study-sheet .sheet-body{padding-top:18px}
+.study-sheet .sheet-top .btn{height:36px}
+.study-sheet .research-title{margin:17px 0 13px}
+.study-sheet .research-title h3{font-size:22px}
+.study-sheet .research-title p{margin-top:1px;line-height:1.68}
+.study-sheet .sheet-foot{padding-block:14px}
+.study-sheet .research-action{margin-top:14px;padding:15px 19px}
+.study-sheet .research-action .row{align-items:center;justify-content:space-between;gap:9px}
+.study-sheet .research-action .row b{font-size:var(--t13,13px);flex:none}
+.study-sheet .research-action .row span{font-size:var(--t13,13px)}
+.study-sheet .research-action p{font-size:var(--t17,17px);font-weight:600;color:#312d23;line-height:1.64;margin-top:4px}
+.study-sheet .research-action p:last-child{font-size:var(--t13,13px);font-weight:400;line-height:1.7;color:#7c684a}
+.study-sheet .study-statline{margin:10px 0 0;font-size:var(--t12,12px)}
+.study-sheet .study-editor{margin:12px 0 0}
+.study-sheet .study-ref{margin:8px 0 5px}
+.study-sheet .foot-note{flex:1;font-size:var(--t12,12px);color:#78857e}
+.study-sheet .field-evidence{font-size:var(--t12,12px);gap:5px;color:#88663a;max-width:65%;justify-content:flex-end;text-align:right}
+.study-sheet .field-evidence>svg{flex:none}
+.study-sheet .research-title .pill-metric{background:none;border:0;display:flex;align-items:center;gap:7px;color:#48675d;justify-content:flex-end;text-align:right;flex-wrap:wrap;font-size:var(--t13,13px);font-variant-numeric:tabular-nums}
+.pill-metric i{display:block;width:1px;height:12px;margin:0 2px;background:#d7ddcf}
+.pill-metric b{font-size:var(--t15,15px);font-weight:630}
+.study-sheet .research-title .result-origin{display:flex;align-items:center;gap:11px}
+@media(max-height:816px) and (min-width:761px){
+ .study-sheet .sheet-top{padding-block:13px}
+ .study-sheet .sheet-body{padding:14px 26px 15px}
+ .study-sheet .sheet-foot{padding-block:12px}
+ .study-sheet .study-switch button{padding-block:6px}
+ .study-sheet .research-title{margin:10px 0}
+ .study-sheet .research-title h3{font-size:20px}
+ .study-sheet .research-action{padding:11px 16px;margin-top:10px}
+ .section-choices button{height:41px}
+ .study-sheet .study-statline{margin-top:7px}
+ .study-sheet .branch-tree{height:213px}
+ .study-sheet .research-action p{font-size:var(--t16,16px)}
+}
+@media(max-width:760px){
+ .valley-frame{aspect-ratio:3.45/1}
+ .valley-caption{font-size:9px;right:5px;top:3px}
+ .section-choices button{flex-direction:column;gap:1px;font-size:11px;line-height:1.45;height:55px}
+ .section-choices button b{font-size:14px}
+ .study-sheet .research-title{display:block;margin:11px 0}
+ .study-sheet .research-title h3{font-size:19px}
+ .study-sheet .research-title p{font-size:13px;margin-top:3px}
+ .study-sheet .research-title .pill-metric{justify-content:flex-start;text-align:left;margin-top:6px;gap:5px;font-size:12px}
+ .study-sheet .pill-metric b{font-size:13px}
+ .study-sheet .sheet-top{padding-block:12px}
+ .study-sheet .sheet-top h2{line-height:1.43;font-size:17px;text-wrap:balance}
+ .study-sheet .sheet-top .btn{padding:6px 10px}
+ .study-sheet .sheet-top .btn svg{display:none}
+ .study-sheet .sheet-foot{padding-block:12px}
+ .study-sheet .sheet-body{padding-top:10px}
+ .study-sheet .foot-note{display:none}
+ .study-sheet .research-action{padding:13px;margin-top:12px}
+ .study-sheet .research-action p{font-size:15px;line-height:1.6}
+ .study-sheet .research-action .row{flex-wrap:wrap;gap:4px}
+ .study-sheet .research-action .row b{font-size:12px}
+ .study-sheet .research-action .row span{font-size:12px}
+ .study-sheet .field-evidence{max-width:100%;font-size:11px}
+}

@@ -1,0 +1,210 @@
+/* Legible business evidence, independent of panel width. */
+.mz-root :is(.mz-tool-intro small,.mz-block small,.mz-library-cover small,.mz-park-head small,.mz-archive .mz-source summary small,.mz-library-cover p,.mz-library-cover .mz-primary,.mz-slot-note,.mz-cap-tabs button,.mz-row-house button span,.mz-sample-list small,.mz-badge-line span,.mz-badge-line b,.mz-trial-chip,.mz-take span,.mz-legend span,.mz-committed,.mz-stepper,.mz-park-detail small,.mz-park-foot,.mz-places small,.mz-targets span,.mz-park-note,.mz-supply-bar label,.mz-park-rail small,.mz-compare-basis small,.mz-compare-basis b,.mz-method-source summary,.mz-data-row span,.mz-block .mz-legend,.mz-result-n small,.mz-limit-line em,.mz-priority-head small,.mz-priority-head em){font-size:var(--note);font-weight:500;line-height:1.56}
+.mz-root :is(.mz-block small,.mz-tool-intro small,.mz-library-cover small,.mz-park-head small,.mz-library-cover p,.mz-archive .mz-source summary small){color:#50695d}
+.mz-root :is(.mz-block p,.mz-source summary b,.mz-source-num,.mz-data-row,.mz-source .mz-quotation,.mz-under-tabs button,.mz-tip,.mz-tool-section label,.mz-tool-section .mz-readable,.mz-adjust label,.mz-adjust input,.mz-body-label,.mz-park .mz-readable,.mz-priority-desc,.mz-park p,.mz-press-end,.mz-legend,.mz-research-stat span,.mz-filter input,.mz-entry,.mz-quotation p){font-size:var(--copy);line-height:1.7}
+.mz-root :is(.mz-block a,.mz-link,.mz-secondary,.mz-primary,.mz-tabs button,.mz-start-thread,.mz-archive select,.mz-geoview select,.mz-tool-section .mz-secondary,.mz-tool-section .mz-primary,.mz-tool-section .mz-link,.mz-geo-head button){font-size:clamp(16px,1.05vw,18px);font-weight:560}
+.mz-root :is(.mz-block h3,.mz-priority-head b,.mz-tool-section .mz-adjust h3,.mz-park h3,.mz-adjust h3,.mz-buyers h3){font-size:clamp(19px,1.33vw,23px);line-height:1.5;font-weight:640;letter-spacing:.01em}
+.mz-root .mz-block{padding:clamp(18px,3.2cqw,29px);box-shadow:none;margin-bottom:17px}
+.mz-root .mz-library-cover{padding:12px 26px;gap:20px;background:linear-gradient(107deg,#e1eee5,#f8f7ec);box-shadow:none}
+.mz-root .mz-library-cover .mz-portrait{width:88px;height:82px}
+.mz-root .mz-archive.library{padding-top:22px}
+.mz-root .mz-archive .mz-retrieval{margin-bottom:18px}
+.mz-root .mz-archive .mz-filter{height:48px}
+.mz-root .mz-archive .mz-under-tabs{gap:clamp(18px,3.5cqw,38px);margin-bottom:20px}
+.mz-root .mz-archive .mz-source summary{padding:18px 0}
+.mz-root .mz-archive .mz-block .mz-source:first-child{border:0}
+.mz-root .mz-source-num{max-width:36%;font-weight:630}
+.mz-root .mz-tool-section{padding:21px clamp(17px,3.8cqw,37px) 30px}
+.mz-root .mz-tool-intro{margin-bottom:14px}
+.mz-root .mz-tool-section .mz-tool-intro h2{font-size:clamp(21px,3.45cqw,28px);line-height:1.4}
+.mz-root .mk-proof summary{font-size:17px;font-weight:570;color:#265746;cursor:pointer}
+.mk-proof[open] summary{margin-bottom:10px}
+.mz-root .mk-study-line,.mk-study-main,.mk-next,.mk-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mk-study-line{color:#496c60;font-weight:540;font-size:16px}
+.mk-study-main{margin-top:6px;font-size:var(--copy);color:#235845}
+.mz-root .mk-study-main h3{color:#10584a;font:740 clamp(33px,5.7cqw,46px)/1.3 var(--book);margin:0;white-space:nowrap}
+.mz-root .mk-study-main span{max-width:64%;text-align:right}
+.mz-root .mz-research-result{padding:18px 24px 20px;background:linear-gradient(155deg,#fffefa,#eaf5ef 76%,#e2f2ea);box-shadow:none}
+.mz-root .mz-sample-years{font-size:var(--copy);font-weight:500;text-align:center;margin-top:0;color:#33594c}
+.mz-root .mz-sample-years>div{flex:1;white-space:nowrap}
+.mz-root .mz-skyline{max-height:208px}
+.mz-root .mz-research-stat b{font-size:clamp(23px,4cqw,31px);font-weight:670;font-variant-numeric:tabular-nums;color:#135444}
+.mz-root .mz-research-stat{margin-top:15px;gap:14px}
+.mk-next{border-radius:16px;background:#fff7e6;border:1px solid #ebddbd;padding:18px 22px;margin-bottom:18px;color:#674423}
+.mk-next h3{font-size:clamp(20px,3cqw,25px);font-weight:630;line-height:1.4}
+.mk-next span{display:block;font-size:16px;margin-bottom:3px}
+.mk-next button{flex:none}
+.mz-root .mz-priorities .mz-portrait{max-height:65px}
+.mz-root .mz-priority-stack{margin-top:20px}
+.mz-root .mz-study .mz-method-source p{margin-block:1.1em}
+.mk-utils header{margin:3px 0 22px}
+.mk-utils header span{color:#46645a;font-size:var(--copy);font-weight:510}
+.mk-utils header h2{color:#0c6355;font-size:clamp(25px,4.6cqw,34px);margin-top:5px}
+.mk-utils header .mk-lack{color:#9d4a21}
+.mz-root .mk-limit h3{justify-content:flex-start;margin-bottom:18px}
+.mk-limit h3 strong{margin-left:auto;color:var(--pine);font-size:19px;font-weight:620}
+.mk-limit.mk-low h3 strong{color:#a64f23}
+.mk-bars{display:grid;grid-template-columns:auto 1fr max-content;gap:12px 15px;align-items:center;font-size:17px}
+.mk-bars>div{background:#e8eee9;border-radius:6px;height:14px;overflow:hidden}
+.mk-bars i{display:block;background:linear-gradient(90deg,#67b293,#197568);height:100%;border-radius:6px;transition:width .25s var(--ease);transform-origin:left;animation:mk-grow .52s var(--ease)}
+.mk-bars>div:nth-of-type(2) i{background:#7c9faa}
+.mk-low .mk-bars>div:nth-of-type(2) i{background:linear-gradient(90deg,#e2bb76,#c4803b)}
+.mk-bars b{font-weight:570;font-variant-numeric:var(--mk-number);text-align:right}
+.mk-limit label{display:flex;gap:20px;align-items:center;margin-top:16px;color:var(--pine)}
+.mk-limit label input{flex:1;accent-color:#0a715c}
+.mk-bottom{justify-content:flex-start;margin-bottom:20px}
+@keyframes mk-grow{from{transform:scaleX(0)}}
+.mz-root .mz-geo-head{gap:12px;row-gap:8px}
+.mz-root .mz-map-basis{padding:10px 15px;pointer-events:none}
+.mz-root .mz-map-basis small{font-size:15px;color:#e2f2ef}
+.mz-root .mz-map-basis b{font-size:17px;font-weight:560}
+.mz-root .mz-map-glass .od-scale{font-size:15px}
+.mz-root .mz-geo-info .mz-block h3,.mz-root .mz-geo-info .mz-block h3 strong{font-size:19px}
+.mz-root .mz-geoview .mz-geo-info .mz-block{padding:19px 21px}
+.mz-root .mz-geo-info .mz-map-note,.mz-root .mz-places button,.mz-root .mz-comp-row>span,.mz-root .mz-comp-grid,.mz-root .mz-evidence-pair p{font-size:16px;color:#364e45;line-height:1.65}
+.mz-root .mz-comp-row.basis button b,.mz-root .mz-comp-row.basis>span{font-weight:660;color:#076251;font-size:18px}
+.mz-root .mz-comp-row button i>span{animation:mk-grow .42s both var(--ease);transform-origin:left}
+.mz-root .mz-geo-info .mz-map-selected h3{margin-bottom:12px}
+.mz-root .mz-geo-info .mz-map-selected .mz-link{margin-top:16px}
+.mz-root .mk-map-source{font-size:var(--note);display:block;margin-top:10px;color:#486557}
+.mk-map-source summary{cursor:pointer}
+.mk-flow-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:0 1px 19px}
+.mk-flow-actions .mz-link{margin:0}
+.mz-root .mz-capacity .mz-block.mz-calc{font-variant-numeric:var(--mk-number)}
+.mz-root .mz-capacity .mz-data-row{gap:10px}
+.mz-root .mz-capacity .mz-legend span,.mz-root .mz-capacity .mz-legend em{font-size:16px}
+.mz-root .mz-shared-press .mz-slot-note{font-size:var(--copy)}
+.mz-root .mz-choice{margin-block:18px 0;box-shadow:none}
+.mz-root .mz-sent{margin-bottom:27px}
+.mz-root .mz-chat-head .mz-title-row strong{font-size:20px}
+@container (max-width:640px){
+ .mz-root .mz-map-basis{left:11px;top:12px;padding:8px 10px}
+ .mz-root .mz-map-basis small{font-size:14px}
+ .mz-root .mz-map-basis b{font-size:15px}
+ .mz-root .mz-geo-head{gap:5px}
+ .mz-root .mz-geo-head .mz-tabs button{padding:8px 11px;font-size:16px}
+ .mz-root .mz-geoview .mz-geo-head select{min-width:100px;font-size:15px}
+ .mz-root .mz-geoview .mz-geo-info .mz-block{padding:16px}
+ .mz-root .mz-source summary{gap:7px}
+ .mz-root .mz-source summary small{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mk-library,.mk-inside,.mg-reader,.mk-bars i,.mz-root .mz-tool-card,.mz-root .mz-comp-row button i>span{animation:none}
+}
+
+.mz-root .mz-study .mk-study-main h3{font-size:clamp(32px,5.6cqw,42px);font-weight:740;letter-spacing:.04em;color:#0a5747}
+.mz-root .mz-study .mk-study-main{margin-block:2px 12px}
+.mz-root .mz-study .mk-study-main span{color:#254e41;font-size:var(--copy)}
+.mz-root .mz-sample-years{gap:4px}
+.mz-root .mz-card-chip{display:grid;place-items:center}
+.mz-root .mz-tool-card[data-pair=true]{align-items:flex-start;padding:17px 18px}
+.mz-root .mz-tool-card[data-pair=true] .mk-open{margin-top:2px}
+.mz-root .mz-tool-card[data-pair=true] .mz-card-chip{height:30px;background:transparent;width:27px}
+.mk-rivals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:5px}
+.mk-rivals>span{display:grid;grid-template-columns:min-content 1fr;gap:6px 14px;align-items:baseline;color:#31564b}
+.mk-rivals b{font-size:16px;white-space:nowrap;font-weight:510}
+.mk-measure{font-size:clamp(17px,1.3vw,20px);font-variant-numeric:tabular-nums;font-weight:640}
+.mk-weight{grid-column:1/-1;background:#dfe7e6;height:6px;border-radius:5px;overflow:hidden}
+.mk-weight i{background:linear-gradient(90deg,#559f95,#156f68);display:block;height:100%;border-radius:5px;transform-origin:left;animation:mk-grow .55s var(--ease)}
+.mk-rivals>span:nth-child(2) i{background:#ad7e3b}
+.mz-root .mk-board>header select,.mz-root .mz-geoview select,.mz-root .mz-archive select{
+ appearance:none;cursor:pointer;line-height:1.5;padding:8px 34px 8px 14px;border:1px solid #cfddd5;border-radius:10px;background:#f9fcf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%233d695d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;background-size:15px;font-weight:550;color:#20483c}
+.mz-root .mk-board>header select:hover,.mz-root .mz-geoview select:hover{border-color:#6ca698}
+.mz-root .mz-tabs{flex-wrap:wrap}
+.mz-root .mz-panel-head{position:relative;z-index:15;flex-wrap:nowrap}
+.mz-root .mz-panel-head>div{white-space:nowrap}
+.mk-trace{position:static}
+.mk-trace-toggle{display:flex;gap:4px;align-items:center;padding:6px 9px;color:#356456;border-radius:8px;font-weight:540;line-height:1.4;font-size:16px}
+.mk-trace-toggle:is(:hover,[aria-expanded="true"]){background:#e7f1eb;color:#115d4d}
+.mk-trace-sheet{position:absolute;left:14px;top:calc(100% - 3px);width:min(620px,calc(100% - 28px));max-height:calc(100dvh - 137px);overflow:auto;white-space:normal;padding:18px 22px;background:#fffefb;border-radius:16px;box-shadow:0 16px 50px #193b3033;border:1px solid #d9e2d9;animation:mkup .2s var(--ease)}
+.mk-trace-sheet header,.mk-trace-sheet summary{display:flex;align-items:center;gap:10px}
+.mk-trace-sheet time{color:#587068;font-size:16px;margin-left:auto}
+.mk-trace-sheet dl{display:grid;grid-template-columns:44px 1fr;gap:13px;font-weight:460;font-size:17px;margin:17px 0;line-height:1.65;color:#19392f;overflow-wrap:anywhere}
+.mk-trace-sheet dt{color:#537266}
+.mk-trace-sheet strong{font-weight:630;color:#086052}
+.mk-trace-sheet details{font-size:16px;border-top:1px solid #d9e2dc;padding-top:11px;margin-top:12px}
+.mk-trace-sheet summary{cursor:pointer;color:var(--pine);font-weight:570}
+.mk-trace-sheet p{margin:9px 0;line-height:1.75;overflow-wrap:anywhere}
+.mz-root .mz-map-glass .mk-reset-geo{position:absolute;right:12px;top:14px;z-index:5;font-size:15px;font-weight:550;background:#fffdf4ec;border-radius:10px;padding:8px 14px;color:#135449;box-shadow:0 3px 14px #05252240}
+.mz-root .mz-comp-grid>em{font-size:15px;color:#436757}
+.mz-root .mz-comp-grid>b{font-weight:600;font-size:17px}
+.mz-root .mz-map-glass .od-scale,.mz-root .mz-model-caption{font-size:15px}
+.mz-root .mz-interview :is(small,summary),.mz-root .mz-ledger-evidence,.mz-root .mz-ledger-evidence+small,.mz-root .mz-takeaways small{font-size:var(--note)}
+.mz-root .mz-tool-section .mz-tip{font-size:16px}
+.mz-root .mz-panel-head .mk-old{color:#526961}
+@container (max-width:690px){
+ .mk-rivals{column-gap:15px}
+ .mk-rivals>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 6px;align-content:end}
+ .mk-weight{width:100%}
+ .mz-root .mz-tool-card[data-pair=true] .mz-card-chip{display:none}
+ .mz-root .mz-sample-years{font-size:16px}
+ .mz-root .mz-map-glass .od-pin{font-size:15px}
+}
+@media (max-width:1150px){.mz-root .mz-panel-head>div{gap:6px}.mz-root .mz-panel-head .mk-old{font-size:0;gap:0}.mz-root .mz-panel-head{padding:0 8px 0 14px}.mz-root .mz-panel-head .mz-panel-history{padding-right:4px;margin-right:2px}}
+.mz-root .mk-inside .mz-geoview.full :is(.mz-map-glass,.mz-geo-info){max-height:calc(93dvh - 175px)}
+.mz-root .mz-history-line>span,.mz-root .mz-history-line>em{flex-shrink:0}
+.mz-root .mz-team-grid .mz-person-label small{color:#38564f;font-size:clamp(15px,1vw,17px);font-weight:480;line-height:1.65}
+.mz-root .mz-team-grid .mz-person-label b{font-size:clamp(17px,1.14vw,20px)}
+.mz-root .mz-team-grid .mz-person-label strong{font-size:clamp(25px,1.85vw,34px)}
+@media(max-width:1320px){.mz-root .mz-person-label small span{white-space:normal}.mz-root .mz-team-grid .mz-person .mz-portrait{max-width:41%}}
+
+
+/* Keep the next action in view on 720p projectors without shrinking the labels. */
+@media(max-height:780px){
+ .mz-root .mk-inside .mz-skyline{max-height:clamp(125px,21vh,164px)}
+ .mz-root .mk-inside .mz-study .mk-study-main{margin:2px 0 5px}
+ .mz-root .mk-board>header{min-height:64px;padding-block:8px}
+}
+@container(max-width:282px){
+ .mz-root .mz-team-grid .mz-person .mz-person-label b{font-size:16px;white-space:normal;line-height:1.55;text-wrap:balance}
+ .mz-root .mz-team-grid .mz-person .mz-person-label small{display:none}
+}
+
+
+.mz-root .mk-intake{
+ background:linear-gradient(123deg,#e6f2eb 0%,#f7faf2 45%,#f9f6ec 100%);border:1px solid #d4e2d6;
+ display:flex;align-items:center;justify-content:center;gap:20px 24px;flex-wrap:wrap;
+ width:100%;margin:22px 0;padding:clamp(22px,4cqw,42px);border-radius:20px
+}
+.mk-intake.entered{outline:2px dashed var(--green,#146256);outline-offset:-8px}
+.mk-intake>.mz-portrait{width:clamp(82px,11cqw,108px);height:102px;flex:none}
+.mk-intake-label{display:grid;gap:8px;color:#164438}
+.mk-intake-label b,.mz-root .mk-note b{font:660 clamp(21px,2.6cqw,28px)/1.45 var(--book)}
+.mk-intake-label span,.mk-note footer span{color:#49665b;font-size:16px}
+.mk-intake-actions,.mk-note header,.mk-note footer{display:flex;align-items:center;gap:14px}
+.mk-intake-actions{margin-left:auto;flex-wrap:wrap;justify-content:center}
+.mk-intake-actions button{white-space:nowrap}
+.mk-intake p[role=alert]{flex:1 0 100%;color:#9b4525;font-size:17px}
+.mk-note{width:100%}
+.mk-note header,.mk-note footer{justify-content:space-between}
+.mz-root .mk-note textarea{width:100%;height:clamp(116px,22vh,240px);resize:vertical;background:white;color:#173c34;
+ padding:18px 20px;border-radius:12px;border:1px solid #d1ded6;font:450 var(--copy)/1.8 var(--sans,system-ui);
+ margin:18px 0;display:block}
+.mz-root .mk-note textarea:focus-visible{outline:2px solid #248575;outline-offset:1px}
+.mk-note .mz-primary:disabled{opacity:.55}
+@container(max-width:770px){.mk-intake-actions{margin-left:0;flex-basis:100%}}
+
+
+/* The working area stays reachable while the conversation list scrolls. */
+@media(min-height:690px){
+ .mz-root .mz-side:not(.is-fold) .mz-sidebar-inner{display:flex;flex-direction:column;overflow:hidden;min-height:0;padding-bottom:4px}
+ .mz-root .mz-sidebar-inner>:is(nav,section:not(.mz-recents)){flex:none}
+ .mz-root .mz-side:not(.is-fold) .mz-sidebar-inner .mz-recents{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;scroll-padding-top:44px;padding-top:0}
+ .mz-root .mz-recents>h3{position:sticky;z-index:2;top:0;background:#f1f4f0;min-height:44px;margin:0}
+ .mz-root .mz-recents .mz-filter{position:sticky;top:44px;z-index:2;flex:none;background:white}
+ .mz-root .mz-sidebar-inner.finding .mz-recents{scroll-padding-top:96px}
+ .mz-root .mz-sidebar-inner.finding>section:not(.mz-recents){display:none}
+}
+.mz-root .mz-flight-title strong{font-size:18px}
+.mz-root .mz-flight-title small{font-size:16px;color:#355847}
+.mz-panel-flight[data-visual=false]{background:linear-gradient(115deg,#f8fbf8 0%,#edf5ed 68%,#e6eee0 100%)}
+.mz-panel-flight[data-visual=false] .mz-flight-title{padding:0 24px;gap:8px;border-left:4px solid var(--pine)}
+.mz-root .mz-docs span,.mz-root .mz-doc-link{font-size:var(--note);color:#28544b}
+@media(min-height:690px) and (max-height:780px){
+ .mz-root .mz-side:not(.is-fold) .mz-sidebar-inner>section{margin-top:10px}
+ .mz-root .mz-side:not(.is-fold) .mz-sidebar-inner .mz-recents>h3{min-height:40px}
+}
+
+
+.mz-root .mz-sidebar-inner .mz-recents{mask-image:linear-gradient(#000 calc(100% - 18px),transparent);padding-bottom:18px}
+

@@ -1,0 +1,20 @@
+.atlas-title{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.atlas-tabs,.atlas-mode{display:flex;align-items:center;gap:5px}
+.atlas-tabs button,.atlas-mode button{padding:8px 16px;font-size:var(--t14,14px);color:#64776c;border-radius:10px}
+.atlas-tabs button.on,.atlas-mode button.on{color:white;background:var(--deep)}
+.atlas-body{display:grid;grid-template-columns:minmax(0,1fr) 325px;overflow:hidden}
+.atlas-view{position:relative;background:#e5edda;display:grid;align-items:center;min-width:0}
+.atlas-frame{width:100%;position:relative;aspect-ratio:1.61;overflow:hidden}
+.atlas-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.atlas-gestures,.atlas-region{position:absolute;bottom:16px;right:16px;display:flex;align-items:center;gap:3px;padding:3px;background:#fffef6e6;box-shadow:0 2px 15px #17443b17;border:1px solid #eeeedd;border-radius:18px}
+.atlas-region{right:auto;left:16px;font-size:var(--t12,12px);color:#2e5b51;gap:4px;padding:5px 12px}
+.atlas-file{padding:22px;display:flex;flex-direction:column;gap:20px}
+.atlas-loading{position:absolute;inset:0;display:flex;align-items:center;flex-direction:column;gap:14px;justify-content:center;color:#216955;font-size:var(--t14,14px);background:#f0f3e9}
+.atlas-nodes{position:absolute;inset:0;pointer-events:none}
+.atlas-tag{white-space:nowrap;position:absolute;transform:translate(-50%,-100%);font-size:var(--t13,13px);font-weight:550;line-height:1.4;background:#fffef6f2;color:#254639;gap:8px;border:1px solid #ebe7d4;border-radius:9px;box-shadow:0 2px 10px #20341524;padding:6px 10px;pointer-events:auto}
+.atlas-tag:after{content:'';position:absolute;top:100%;width:1px;height:10px;background:#315b42;left:50%}
+.atlas-tag>span{font-size:var(--t12,12px);color:#936024}
+.atlas-tag.selected{color:white;background:#155950;border-color:white}
+.atlas-tag.selected>span{color:#f7de9f}
+.atlas-tag:active:not(:disabled){transform:translate(-50%,-100%) scale(.976)}
+.atlas-tag:hover{box-shadow:0 2px 12px #113c295e}

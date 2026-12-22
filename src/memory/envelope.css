@@ -1,0 +1,59 @@
+/* Physical file: rear panel, rotating closure, three loose records, pocket
+   and a separate lacing above both studs. Percentages are in a 460×410 view. */
+.envelope{width:min(100%,525px);aspect-ratio:460/410;position:relative;isolation:isolate;container-type:inline-size;margin:0 auto;perspective:1120px;user-select:none}
+.envelope-model{position:absolute;inset:0;transform-origin:50% 62%;transform:rotate(-6deg) translateY(-5%);isolation:isolate;will-change:transform}
+.envelope-model:before{content:"";position:absolute;top:27%;left:6.7%;bottom:6.1%;right:6.4%;box-shadow:0 4px 4px #43281329,3px 15px 24px #62431f38;border-radius:9px}
+.envelope-model>svg{transform:translateZ(0);position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.envelope-lid{z-index:5;transform-origin:50% 26.34%}
+.envelope-back{z-index:0}
+.envelope-pocket{z-index:3}
+.envelope-cord{z-index:6}
+.packet-stack{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:inset(-15% -3% 10%)}
+.packet-card{display:flex;align-items:center;flex-direction:column;justify-content:flex-start;position:absolute;left:calc(36.6% + var(--pos)*26.5%);top:calc(14.8% + max(var(--pos),var(--pos)*-1)*2%);width:26.8%;height:44%;border-radius:5.5%;border:1px solid #d9c6a6;box-shadow:0 3px 8px #52310e30,0 1px #fff inset;background:linear-gradient(152deg,#fffefa,#faf3da 88%);overflow:visible;transform-origin:50% 92%;transform:rotate(calc(var(--pos)*1.8deg));gap:2.4%;padding:2.4% 1.8% 0;pointer-events:auto;transition:box-shadow .3s,top .55s cubic-bezier(.16,.7,.22,1),transform .45s cubic-bezier(.23,.68,.27,1)}
+.packet-card:before{content:'';position:absolute;inset:3%;border:1px solid #9b9b712d;border-radius:4%;pointer-events:none}
+.packet-card:after{position:absolute;content:'';top:66%;left:11%;right:11%;height:22%;background:repeating-linear-gradient(#a6ad9657 0 1px,transparent 1px 19%);pointer-events:none}
+.packet-card .packet-ink{display:block;position:relative;font-weight:580;letter-spacing:.04em;line-height:1.62;font-size:clamp(10px,2.97cqw,14px);white-space:nowrap;color:#405d55}
+.packet-card .packet-art{display:grid;place-items:center;position:relative;width:100%;height:52%;min-height:0;padding-top:2%}
+.packet-art>*{pointer-events:none}
+.packet-art .thing-art{display:block;position:absolute;width:100%;height:100%;inset:0;filter:drop-shadow(.5cqw .85cqw .62cqw #64340d2e);overflow:visible}
+.part-change .packet-art,.part-invoice .packet-art{width:87%}
+.part-consignment .packet-art{width:118%}
+.packet-card .thing-pouches{position:relative;display:flex;align-items:center;justify-content:center;width:96%;height:100%;padding-top:8%;transform:scale(.99)}
+.packet-card .thing-pouches .pouch{width:46%}
+.unbound .envelope-model{transform:rotate(-2.4deg) translateY(2%);animation:untie-desk 1.46s cubic-bezier(.29,.74,.28,1) both}
+.unbound .envelope-lid{transform:perspective(1100px) rotateX(166deg);z-index:1;animation:unfold-packet 1.21s .34s cubic-bezier(.35,.12,.26,1) both}
+
+.unbound .packet-card{top:calc(14.8% + max(var(--pos),var(--pos)*-1)*2%);transform:rotate(calc(var(--pos)*7deg));animation:rise-memento .85s calc(.91s + var(--i)*85ms) cubic-bezier(.2,.81,.28,1.08) backwards}
+.unbound .packet-card[aria-pressed=true]{z-index:2;top:8%;transform:rotate(calc(var(--pos)*6deg)) scale(1.018);border-color:#ac996b;box-shadow:0 6px 19px #56340f40}
+.packet-card[aria-pressed=true] .packet-ink{color:var(--tea)}
+.packet-card[aria-pressed=true] .packet-ink:after{content:'';position:absolute;width:6px;height:6px;top:calc(50% - 3px);left:-12px;background:#b57738;border-radius:50%}
+.unbound .packet-card:hover:not([aria-pressed=true]),.unbound .packet-card:focus-visible{top:9.5%;z-index:3;box-shadow:0 4px 11px #5535154d}
+.unbound .packet-card:active{top:11%}
+.shut .packet-stack{visibility:hidden}
+.envelope-label,.envelope-names,.envelope-seal{position:absolute;z-index:4;pointer-events:none}
+.envelope-label{left:12.2%;top:70.9%;width:26.4%;height:14.5%;color:#525943;display:grid;grid-template-rows:1fr 1fr 1fr}
+.envelope-label>span,.envelope-label>b{display:flex;align-items:center;justify-content:center;letter-spacing:.04em;text-align:center;font-family:var(--serif);font-size:2.35cqw;line-height:1;text-overflow:ellipsis;white-space:nowrap}
+.envelope-label>b{font-size:2.98cqw;font-weight:720;color:#284c3b}
+.envelope-names{top:73%;left:45.1%;width:42.5%;text-align:center;font:600 3.05cqw/1.6 var(--serif);letter-spacing:.025em;transform:rotate(-1.5deg);color:#4d432f}
+.envelope-seal{width:17.5%;height:8.2%;bottom:13.9%;right:13%;border:.45cqw solid #9e4c2d;color:#9e4c2d;transform:rotate(-8.8deg);border-radius:.9cqw;display:grid;place-content:center;opacity:.73;mix-blend-mode:multiply}
+.envelope-seal i{position:relative;display:block;font:740 3.35cqw/1.6 var(--serif);letter-spacing:.2em;padding-left:.25em}
+.envelope-seal:before{content:'';position:absolute;inset:.48cqw;border:.18cqw solid currentColor}
+.shut .envelope-seal{color:#456957;opacity:.67}
+.unbound .envelope-seal{animation:stamp-sleeve .46s 1.51s cubic-bezier(.23,.8,.27,1) backwards}
+@keyframes stamp-sleeve{0%{opacity:0;transform:rotate(-15deg) scale(1.62)}50%{opacity:.82;transform:rotate(-9deg) scale(.955)}}
+@keyframes untie-desk{
+ 0%{transform:rotate(-6deg) translateY(-5%)}30%{transform:rotate(-7deg) translateY(-5.5%) scale(.993)}
+ 66%{transform:rotate(-1.65deg) translateY(3%) scale(1.01)}100%{transform:rotate(-2.4deg) translateY(2%)}
+}
+@keyframes unfold-packet{
+ 0%,10%{transform:perspective(1100px) rotateX(0deg);z-index:5;filter:brightness(1)}
+ 41%{z-index:5;transform:perspective(1100px) rotateX(87deg);filter:brightness(1.11)}
+ 42%{z-index:1;transform:perspective(1100px) rotateX(90deg);filter:brightness(.74)}
+ 78%{transform:perspective(1100px) rotateX(179deg);filter:brightness(.92)}
+ 100%{transform:perspective(1100px) rotateX(166deg);z-index:1;filter:brightness(1)}
+}
+@keyframes rise-memento{from{transform:translateY(69%) rotate(0deg)}}
+@media(prefers-reduced-motion:reduce){
+  .unbound .envelope-model,.unbound .packet-card,.unbound .envelope-cord,.unbound .envelope-lid,.unbound .envelope-seal{animation:none}
+  .unbound .packet-card{transition:none}
+}

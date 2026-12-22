@@ -1,0 +1,51 @@
+.task-origin{padding:4px 13px 4px 7px;color:#41655c;border-radius:9px;gap:9px;font-size:clamp(14px,.91vw,18px);font-weight:500;background:#f0f5ed}
+.task-origin:hover{background:#e6f0e6}
+.task-origin>i{width:1px;height:14px;background:#bccfc2}
+.task-origin b{font-size:inherit;font-weight:600;color:var(--deep)}
+.case-title-line{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.case-title-line h1{margin-top:0}
+.case-title-line .task-origin{flex:none}
+.case-next.case-research{position:relative;top:0;gap:15px}
+.case-research .gap-prompt{margin:0;background:linear-gradient(120deg,#f3f8f0,#eaf4ed);border:1px solid #d8e6d8}
+.case-next .gap-prompt .gap-top>button{color:#235b4d;font-size:15px}
+.case-research .gap-prompt>.agent-who{margin-bottom:12px}
+.case-research .gap-prompt h3{font:650 clamp(18px,1.15vw,23px)/1.63 var(--serif);margin:13px 0}
+.cutaway{position:relative;isolation:isolate;display:flex;gap:3px;border-radius:17px;width:100%;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:center;color:#edfff4;text-align:left;background:#09282c;padding:clamp(17px,1.38vw,27px) clamp(20px,1.6vw,34px)}
+.cutaway>span{font-size:clamp(14px,.91vw,18px);color:#bce9db;letter-spacing:.04em}
+.cutaway strong{font:650 clamp(22px,1.56vw,32px)/1.52 var(--serif);color:#fafdeb;letter-spacing:.04em}
+.cutaway>div:not(.inlay-back){font-size:clamp(15px,.97vw,19px);font-weight:500;color:#e1f3df;font-variant-numeric:tabular-nums}
+.cutaway>b{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:9px;background:#b6f1d8;color:#133f38;font-size:clamp(15px,1vw,20px);font-weight:600;padding:7px 15px;margin-top:11px;transition:.3s}
+.cutaway:hover b{background:#d1ffec}
+.map-inlay,.inlay-back{position:absolute;z-index:-1;inset:0;width:100%;height:100%;transform-origin:76% 56%;transition:transform .74s cubic-bezier(.23,.7,.2,1)}
+.inlay-back{background:radial-gradient(circle at 82% 60%,#377167,#0b3639 49%,#0a272e)}
+.cutaway:hover .map-inlay{transform:scale(1.18)}
+.inlay-ray{animation:paper-traffic 3.4s linear infinite}
+@keyframes paper-traffic{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.contact-decision{position:relative;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.contact-decision.recent{animation:insert-case .6s cubic-bezier(.24,.66,.21,1.08) both}
+@keyframes insert-case{from{opacity:.4;transform:perspective(590px) rotateX(11deg) translateY(-14px)}}
+.contact-decision .cutaway{border-radius:16px 16px 0 0}
+.contact-proof{padding:clamp(15px,1.25vw,23px) clamp(18px,1.55vw,30px)}
+.contact-proof button{color:var(--deep);font-weight:550;font-size:clamp(15px,1vw,20px);text-align:left}
+.contact-proof p{margin-top:6px;color:#3e544d;line-height:1.64;font-size:clamp(15px,1vw,19px)}
+.contact-proof button:hover{color:#288b76}
+.gate-need{gap:.35em;flex-wrap:wrap;color:#3c574f;text-align:left;justify-content:flex-start;font-size:clamp(15px,1vw,20px);line-height:1.6;padding:0 0 17px}
+.gate-need strong{font-weight:700;color:#a45424;border-bottom:1px dotted #a45424;line-height:1.33;white-space:nowrap}
+.gate-need:hover strong{color:#823909;background:#fff3d7}
+.slip-part{border-bottom:1px solid var(--line);padding:18px 0 22px}
+.slip-part:last-child{border-bottom:none;padding-bottom:0}
+.slip-part h3{margin:14px 0 8px;font:700 21px/1.5 var(--serif)}
+.slip-part p{font-size:16px;line-height:1.8;color:#3a544c;margin-top:9px}
+.lit-sources{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.lit-sources button,.slip-route{display:flex;align-items:center;font-size:15px;padding:7px 12px;border-radius:9px;background:var(--mint);color:var(--tea)}
+.slip-route{margin-top:10px}
+@media(max-height:810px){
+ .case-research .gap-prompt{padding:17px 20px}
+ .case-research .gap-prompt h3{font-size:17px;margin:9px 0}
+ .case-research .agent-who .office-emblem{width:38px;height:38px}
+ .case-research .gate-need{font-size:15px;padding-bottom:12px}
+ .case-research .cutaway{padding:14px 21px}
+ .contact-proof{padding:12px 19px}
+ .contact-proof p{font-size:15px;margin-top:4px}
+ .case-research .contact-decision .cutaway{min-height:104px}
+}

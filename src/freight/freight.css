@@ -1,0 +1,15 @@
+.freight-scene{position:relative;isolation:isolate;aspect-ratio:840/328;width:100%;overflow:hidden;border-radius:17px;background:#e4efdc;box-shadow:inset 0 0 0 1px #d4e2d34d}
+.freight-scene:after{position:absolute;inset:0;border-radius:inherit;content:'';pointer-events:none;border:1px solid #29442e1f;box-shadow:inset 0 2px 5px #43593109,inset 0 -2px 3px #1c44370b}
+.freight-scene>canvas,.freight-scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.freight-scene>canvas{pointer-events:none}
+.freight-scene>svg{outline:0}
+.freight-scene>svg text{font-family:var(--sans);font-variant-numeric:tabular-nums;user-select:none;pointer-events:none}
+.freight-scene .freight-rotate{transform:rotate(var(--wheel));transform-origin:0 0}
+.freight-scene:focus-within{outline:2px solid #90b5a4;outline-offset:2px}
+.freight-scene .vehicle-grip{cursor:grab}
+.freight-scene.held *{cursor:grabbing}
+.freight-scene:not(.held) .track-input{cursor:ew-resize}
+.freight-scene.adjust.timed>svg{touch-action:pan-y}
+.freight-scene .flight{animation:traverse 29s linear infinite alternate}
+@keyframes traverse{from{opacity:.61;transform:translate(0,0)}62%{opacity:.28}to{opacity:.7;transform:translate(131px,-20px)}}
+@media(max-width:660px){.freight-scene{border-radius:12px}}

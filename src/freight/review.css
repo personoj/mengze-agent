@@ -1,0 +1,89 @@
+.veil.side:has(.order-review){align-items:center;justify-content:center;padding:18px;background:#0b2b249e;backdrop-filter:blur(9px)}
+.order-review{position:relative;display:flex;flex-direction:column;max-height:calc(100dvh - 52px);width:min(1100px,100%);overflow:hidden;border-radius:23px;background:white;animation:rise .25s both;box-shadow:0 24px 80px #10291930}
+.order-central{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 389px;overflow:auto}
+.order-stage{padding:clamp(22px,4.6vh,48px) 34px 31px;display:flex;flex-direction:column;background:radial-gradient(ellipse at 43% 15%,#fffefa,#f6f6ed 53%,#f1f4e8)}
+.order-route,.truck-caption,.truck-caption button,.order-presets>div,.review-sum button>span,.dispatch-title,.dispatch-foot,.dispatch-foot>span,.dispatch-date,.season{display:flex;align-items:center}
+.order-route{gap:12px;color:#49725e;font-size:var(--t14,14px)}
+.order-route svg{color:#7c8d78}
+.scene-caption{margin-bottom:24px}
+.scene-caption h2{margin:11px 0 6px;font-size:29px;font-family:var(--serif);font-weight:670;line-height:1.5}
+.order-review.late .scene-caption h2{color:#95491e}
+.scene-caption p{font-size:var(--t14,14px);color:#53685d}
+.truck-caption{color:#60786a;gap:8px;margin:11px 2px 22px;font-size:var(--t13,13px)}
+.truck-caption button{margin-left:auto;color:var(--tea);gap:6px}
+.review-sum{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:17px 22px;border:1px solid #dce2d4;background:#ffffffa8;border-radius:13px;margin-top:auto}
+.review-sum button,.review-sum>div{display:flex;align-items:flex-start;flex-direction:column;gap:2px;min-width:0;font-variant-numeric:tabular-nums}
+.review-sum>span{color:#98a393;font-size:var(--t17,17px)}
+.review-sum button>span,.review-sum>div>span{font-size:var(--t13,13px);font-weight:430;color:var(--muted)}
+.review-sum b{font-size:21px;font-weight:540}
+.review-sum button{color:var(--ink)}
+.review-sum button:hover b{color:var(--tea);text-decoration:underline}
+.review-sum>div:last-child b{color:var(--tea)}
+.order-fields{padding:23px 26px 26px;border-left:1px solid #e5e8df}
+.order-presets{margin-bottom:19px}
+.order-presets>div{font-size:var(--t13,13px);color:#88591b;gap:7px}
+.order-examples{padding-top:9px}
+.order-examples button{border-radius:8px;border:1px solid #daded3;height:35px;color:#486352;background:white;flex:1;font-size:var(--t13,13px)}
+.order-examples button:hover{background:#f3f6ed}
+.order-examples button[aria-pressed=true]{color:#fffdf4;background:var(--tea);border-color:var(--tea);font-weight:530}
+.order-examples button:nth-child(2)[aria-pressed=true]{background:#a35329;border-color:#a35329}
+.dispatch-slip{display:grid;gap:13px;padding:19px 19px 24px;background:#fcfbf2;position:relative;isolation:isolate;border-radius:5px 5px 2px 2px;border:1px solid #e7e3d2;box-shadow:0 4px 13px #483a1011}
+.dispatch-slip:after{position:absolute;height:10px;bottom:-4px;left:2px;right:1px;content:"";background:radial-gradient(ellipse at bottom,#fff 3.7px,transparent 4px) 0 0/12px 100% repeat-x}
+.dispatch-title{font-weight:640;font-family:var(--serif);font-size:var(--t17,17px);gap:12px;color:#285545;border-bottom:1px dashed #cfcbb3;padding-bottom:11px}
+.dispatch-title i{flex:1}
+.dispatch-title span:last-child{font:500 13px var(--sans);color:#8c7c52}
+.order-size{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.order-size>div,.order-size>label,.dispatch-slip .field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0}
+.dispatch-slip label>span,.order-size>div>span{display:block;color:#566655;font-size:var(--t13,13px);font-weight:470}
+.dispatch-slip input,.dispatch-slip textarea{background:#ffffffaf;border:1px solid #dbdece;border-radius:6px;padding:7px 9px;font-size:var(--t14,14px);line-height:1.65}
+.dispatch-slip input:focus,.dispatch-slip textarea:focus{border-color:#408c79;background:white}
+.dispatch-slip input[type=number]{font-size:var(--t17,17px);font-weight:580;width:100%;padding:5px 10px;color:#194b3c}
+.dispatch-slip input::placeholder,.dispatch-slip textarea::placeholder{color:#919d91;font-weight:400;font-size:var(--t13,13px)}
+.dispatch-slip textarea{min-height:62px;max-height:120px;resize:vertical}
+.dispatch-date{justify-content:space-between;gap:12px}
+.dispatch-date input{width:65%;padding-block:4px}
+.season{height:39px;gap:3px;padding:3px;background:#eeefe4;border-radius:6px}
+.season button{flex:1;height:33px;padding:4px 7px;color:#6e7768;font-size:var(--t13,13px)}
+.season button[aria-pressed=true]{background:white;border-radius:5px;color:var(--tea);font-weight:550;box-shadow:0 1px 3px #38492d17}
+.dispatch-foot{flex-shrink:0;padding:15px 28px;gap:12px;border-top:1px solid var(--hair);justify-content:flex-end}
+.dispatch-foot>span{margin-right:auto;color:#547462;font-size:var(--t13,13px);gap:9px}
+@media(max-height:820px) and (min-width:801px){
+ .order-review{max-height:calc(100dvh - 35px)}
+ .order-review>.press-top{padding-block:9px}
+ .order-stage{padding:20px 29px}
+ .scene-caption{margin-bottom:16px}.scene-caption h2{font-size:26px;margin:6px 0 4px}
+ .truck-caption{margin-bottom:12px}
+ .review-sum{padding:12px 18px}
+ .order-fields{padding:16px 23px 20px}
+ .order-presets{margin-bottom:12px}
+ .dispatch-slip{gap:9px;padding:15px 17px 19px}
+ .dispatch-title{padding-bottom:8px}
+ .dispatch-foot{padding-block:13px}
+}
+@media(min-width:801px) and (max-width:930px){
+ .order-central{grid-template-columns:minmax(0,1fr) 349px}
+ .order-stage{padding-inline:19px}
+ .scene-caption h2{font-size:24px}
+ .review-sum b{font-size:18px}
+}
+@media(max-width:800px){
+ .veil.side:has(.order-review){align-items:flex-end;padding:0}
+ .order-review{border-radius:19px 19px 0 0;max-height:97dvh}
+ .order-central{display:block}
+ .order-stage{padding:17px 19px 15px}
+ .scene-caption{margin-bottom:13px}
+ .order-route{font-size:13px}
+ .scene-caption h2{font-size:22px;margin:5px 0}
+ .scene-caption p{font-size:13px}
+ .truck-caption{font-size:12px;margin:10px 0 13px}
+ .review-sum{padding:10px 12px}
+ .review-sum b{font-size:17px}
+ .review-sum button>span,.review-sum>div>span{font-size:12px}
+ .order-fields{padding:16px 19px 18px}
+ .order-presets{margin-bottom:14px}
+ .dispatch-foot{gap:4px;padding:11px 13px max(12px,env(safe-area-inset-bottom))}
+ .dispatch-foot>span{font-size:11px;line-height:1.35}
+ .dispatch-foot>span svg{display:none}
+ .dispatch-foot .btn{font-size:13px;padding-inline:11px;white-space:nowrap}
+ .dispatch-slip{padding:14px 15px 20px}
+}

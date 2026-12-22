@@ -1,0 +1,27 @@
+.po-presets{padding-bottom:18px;align-items:center}
+.po-presets button{padding:5px 11px;border:1px solid #adc9b8;color:var(--tea);font-size:var(--t13,13px);border-radius:8px}
+.po-presets button:hover{background:var(--mint)}
+.po-presets button:focus-visible{outline-offset:2px}
+.po-paper{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(136px,1fr);gap:16px 12px;background:linear-gradient(93deg,#faf9ee,#fcfbf4 47%,#f9f8ef);border:1px solid #e6e2ce;border-radius:15px;box-shadow:0 6px 18px #3b493114;position:relative;padding:20px}
+.po-source{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 0 18px;border-bottom:1px dashed #c9c4ad;position:relative}
+.po-source h3{font:650 20px var(--serif);margin:4px 0}
+.po-source small,.po-source>div>span,.po-value label{display:block;font-size:var(--t12,12px);color:#637067}
+.po-source .pouch{width:52px;transform:rotate(-4deg)}
+.po-value{margin-left:auto;max-width:129px}
+.po-value label{display:block;margin-bottom:2px}
+.po-value input,.po-value input:focus{color:var(--deep);font-size:27px;font-weight:600;padding:0 3px;border:0;border-bottom:1px solid #3b7666;background:transparent;border-radius:0}
+.po-value input::placeholder{font-size:19px;font-weight:400;color:#89998f}
+.po-source:after,.po-source:before{content:'';background:white;height:20px;width:10px;position:absolute;bottom:-10px;left:-21px;border-radius:0 20px 20px 0;border:1px solid #e6e2ce;border-left:0}
+.po-source:before{left:auto;right:-21px;transform:rotate(180deg)}
+.po-note{margin-top:20px;display:flex;align-items:flex-start;font-size:var(--t13,13px);color:var(--tea);gap:10px;line-height:1.66}
+.po-note svg{margin-top:2px}
+@media(max-width:620px){
+ .po-paper{grid-template-columns:1fr;gap:12px;padding:15px}
+ .po-source{flex-wrap:wrap}
+ .po-source:after{left:-16px}.po-source:before{right:-16px}
+ .po-value{margin:0;max-width:none;width:100%;display:flex;align-items:center;justify-content:space-between;gap:9px}
+ .po-value>div{width:47%}
+ .po-value input{font-size:22px}
+ .po-presets{gap:6px}
+ .po-presets button{padding:5px 8px;font-size:12px}
+}

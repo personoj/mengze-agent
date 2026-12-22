@@ -1,0 +1,6 @@
+.garden{display:block;width:100%;height:auto;overflow:visible;isolation:isolate}
+.garden .estate-truck{transform-box:fill-box;transform-origin:center}
+.garden.working .estate-truck{animation:truck-shift 7.8s cubic-bezier(.61,.1,.34,.99) infinite}
+@keyframes truck-shift{0%,10%,100%{transform:translate(0,0)}43%,62%{transform:translate(19px,9px)}}
+.work-ping{animation:work-ping 1.98s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+@keyframes work-ping{0%{transform:translateY(0) scale(.7);opacity:0}10%{opacity:.82}94%{opacity:0}100%{transform:translateY(-35px) scale(2)}}

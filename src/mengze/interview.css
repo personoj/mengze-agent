@@ -1,0 +1,100 @@
+/* Supply only the shell and button tokens the original phone needed from
+   the old desktop. All declarations stay inside the native modal. */
+dialog.mz-interview{
+ --paper:#fff;--ink:#162f2a;--ink2:#354f47;--muted:#52685f;--soft:#63796e;--line:#e0e7df;--hair:#e9ede8;
+ --tea:#08695b;--deep:#06584c;--mint:#eaf4ee;--gold:#9d5021;--honey:#fff4e6;--red:#b1493a;
+ --serif:var(--book);--sans:var(--body);
+ --t12:clamp(14px,.9vw,17px);--t13:clamp(15px,.99vw,19px);--t14:clamp(15.5px,1.035vw,20px);--t15:clamp(16px,1.07vw,21px);
+ --t16:clamp(17px,1.12vw,22px);--t17:clamp(18px,1.18vw,24px);
+ position:fixed;inset:0;padding:0;margin:auto;border:0;outline:0;background:transparent;
+ overflow:visible;max-height:calc(100dvh - 36px);max-width:calc(100vw - 36px);width:max-content;height:max-content;
+ font-family:var(--sans);font-size:var(--t15);color:var(--ink);line-height:1.65;line-break:strict;color-scheme:light
+}
+.mz-interview::backdrop{background:#0c2924ad;backdrop-filter:blur(13px);animation:mz-line-dim .28s ease-out both}
+@keyframes mz-line-dim{from{opacity:0}}
+.mz-interview .call-box{max-width:calc(100vw - 36px);animation:mz-line-in .32s cubic-bezier(.17,.75,.32,1) both}
+@keyframes mz-line-in{from{opacity:.15;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mz-interview .call-left{min-height:0}
+.mz-interview h2{font-weight:600;line-height:1.46}
+.mz-interview b,.mz-interview strong{font-weight:600}
+.mz-interview button{cursor:pointer;font-weight:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.5;text-align:inherit}
+.mz-interview button:disabled{opacity:.47;cursor:not-allowed}
+.mz-interview button:active:not(:disabled){transform:scale(.984)}
+.mz-interview button:focus-visible,.mz-interview summary:focus-visible{outline:3px solid #29998975;outline-offset:3px}
+.mz-interview .call-left button:focus-visible{outline:2px solid #fbf5da}
+.mz-interview .voice-controls>button{flex:none;color:white}
+.mz-interview .voice-controls>button.selected{color:var(--tea)}
+.mz-interview .voice-controls>button>span{left:50%;transform:translateX(-50%)}
+.mz-interview .voice-phase{font-size:var(--t14);line-height:1.58}
+.mz-interview .voice-provider{font-size:var(--t12);font-weight:480}
+.mz-interview .call-left .caller h2{font-family:var(--serif);font-weight:650}
+.mz-interview .call-title{flex:none;white-space:nowrap}
+.mz-interview .call-title h2{color:#192f2c;font-weight:635}
+.mz-interview .badge{font-size:var(--t12);font-weight:520;display:inline-flex;align-items:center;border-radius:6px;padding:3px 8px;line-height:1.5;white-space:nowrap;flex-shrink:0;background:var(--honey);color:var(--gold)}
+.mz-interview .handover-line{margin-left:auto;font-size:var(--t14);font-weight:600;color:#08634f;background:#e1f1e8;line-height:1.45;padding:.42em .72em;border-radius:.6em}
+.mz-interview .handover-line:hover{background:#cce7dc}
+.mz-interview .officer-on .handover-line{color:#855217;background:#f9efda}
+.mz-interview .officer-on .call-label{background:#735129bb;white-space:nowrap}
+.mz-interview .officer-on .voice-phase{color:#ffdfa6}
+.mz-interview .officer-on .caller h2{color:#ffead1}
+.mz-interview .icon-btn{border-radius:50%;flex:none;color:#41534c;width:36px;height:36px}
+.mz-interview .icon-btn:hover{background:#16372d0d;color:var(--tea)}
+.mz-interview .mz-call-record{position:relative;min-height:0;display:flex;flex-direction:column;flex:1}
+.mz-interview .mz-call-record .transcript{overscroll-behavior:contain;overflow-anchor:none;scroll-padding-top:16px;outline-offset:-2px}
+.mz-interview .mz-call-record .transcript:focus-visible{outline:1px solid #abc7b9;border-radius:10px}
+.mz-interview .transcript .call-brief{overflow-wrap:anywhere}
+.mz-interview .transcript .call-brief>summary:focus-visible{outline-offset:-2px;border-radius:12px}
+.mz-interview .company .voice-by>b{color:var(--tea)}
+.mz-interview .voice-by{font-weight:480}
+.mz-interview .utterance{overflow-wrap:anywhere;animation:mz-arrive .22s ease-out both}
+.mz-interview .utterance:not(.active) .voice-text{text-wrap:pretty}
+.mz-interview .mz-utterance-ending{white-space:nowrap}
+.mz-interview .utterance .voice-text{font-weight:450}
+.mz-interview .utterance.company .voice-text{font-weight:540}
+.mz-interview .utterance.active .voice-text{min-height:1.72em}
+.mz-interview .voice-text [data-word]{--meaning:#146b56;--marker:#a8d9bd80}
+.mz-interview .voice-text [data-word=bound]{--meaning:#98551d;--marker:#f3c57f9e}
+.mz-interview .voice-text [data-word=lead]{--meaning:#916029;--marker:#f1d4a585}
+.mz-interview .voice-text [data-word=gross]{--meaning:#4d645f;--marker:#b9cabe7c}
+.mz-interview .utterance.company .voice-text mark[data-word]{font-weight:630;color:var(--meaning);background:linear-gradient(transparent 55%,var(--marker) 56% 95%,transparent 96%) 0 0/100% 100% no-repeat;animation:mz-underline .28s ease-out both}
+@keyframes mz-underline{from{background-size:2% 100%}to{background-size:100% 100%}}
+.mz-interview .mz-return-live{flex:none;align-self:flex-end;margin:3px 0 6px;color:#145946;background:#f4fcf8;border:1px solid #cce4d7;border-radius:20px;padding:4px 11px;font-size:var(--t12);z-index:3}
+.mz-interview .mz-return-live:hover{background:#e1f0e8}
+.mz-interview .mz-call-record:has(.mz-return-live) .transcript{mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 15px),transparent)}
+.mz-interview .mz-call-record:has(.mz-return-live) .transcript:not(.shifted){mask-image:linear-gradient(#000,#000 calc(100% - 15px),transparent)}
+.mz-interview .muted{font-size:var(--t13);color:var(--muted)}
+.mz-interview .followup{flex:none}
+.mz-interview .follow-choices{display:flex;gap:8px;align-items:center;min-width:0;white-space:nowrap;min-height:2.18em}
+.mz-interview .follow-choices:empty{min-height:0;margin:16px 0 0}
+.mz-interview .follow-choices button{font-weight:475}
+.mz-interview .mz-interview-input{display:grid;align-items:center;flex:1;min-width:0;font-size:var(--t14)}
+.mz-interview .mz-interview-input input,.mz-interview .mz-interview-input>span{grid-area:1/1;font-size:inherit;line-height:1.62}
+.mz-interview .mz-interview-input>span{pointer-events:none;color:#586f65;font-weight:445;padding-left:1px}
+.mz-interview .follow-field input{width:100%;min-width:0;outline:0;color:#213e37}
+.mz-interview .follow-field input::placeholder{color:transparent}
+.mz-interview .follow-field input:focus-visible{outline:0}
+.mz-interview .follow-field .icon-btn:hover:not(:disabled){color:white;background:var(--deep)}
+.mz-interview .mz-next-question,.mz-interview .mz-operator{font-size:var(--t13);color:#6f5429;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-interview .btn.solid{display:flex;gap:8px;border-radius:11px;padding:9px 18px;font-weight:580;line-height:1.45;text-align:center;white-space:nowrap;flex-shrink:0;border:1px solid transparent;background:var(--tea);color:white;box-shadow:0 2px 4px #054c4114}
+.mz-interview .btn.solid:hover{background:var(--deep);box-shadow:0 4px 12px #054c4127}
+.mz-interview .term-check+.question-at-hand{margin-top:6px}
+.mz-interview .term-check,.mz-interview .found-notes,.mz-interview .question-at-hand{flex:none}
+.mz-interview .call-brief .brief-meta .fine-ink{display:inline-block}
+.mz-interview .call-label time{font-variant-numeric:tabular-nums}
+.mz-interview .call-box .found-notes b{animation:mz-call-entry .29s ease-out;font-variant-numeric:tabular-nums}
+.mz-interview .call-box .found-notes{line-height:1.6}
+.mz-interview .call-box .voice-by{font-variant-numeric:tabular-nums}
+.mz-interview .call-box .brief-meta{color:#625a45;font-weight:480}
+.mz-interview .call-box .brief-source{font-weight:470;color:#41584f}
+@keyframes mz-call-entry{from{opacity:.48}to{opacity:1}}
+@media(max-height:650px){
+ .mz-interview .call-box .call-label{display:flex;margin-top:16px;padding-block:3px}
+ .mz-interview .call-box .caller{margin-top:14px}
+ .mz-interview .caller h2{margin-block:1px}
+ .mz-interview .call-box .voice-controls{margin-block:12px 13px}
+ .mz-interview .call-box .voice-provider{margin-bottom:12px}
+ .mz-interview .call-box .call-right{padding-block:14px}
+ .mz-interview .call-box .follow-choices{margin-block:6px}
+ .mz-interview .call-box .call-end{margin-top:9px}
+}
+

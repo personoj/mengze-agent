@@ -1,0 +1,92 @@
+.focus-desk{--agenda-gap:clamp(20px,1.65vw,36px);--agenda-text:clamp(16px,1.03vw,21px);--agenda-key:clamp(15px,1vw,19px)}
+.focus-head,.focus-goals,.focus-name,.focus-goals>div,.focus-role,.focus-index,.focus-footer,.agenda-item-head{display:flex;align-items:center;gap:16px}
+.focus-head,.focus-role{justify-content:space-between}
+.focus-head{margin-bottom:clamp(18px,2.9vh,34px)}
+.focus-name h1{font:700 clamp(31px,2.41vw,48px)/1.25 var(--serif)}
+.focus-name button{color:#517168;width:36px;height:36px;border-radius:50%}
+.focus-name button:hover{background:#dcebe0}
+.focus-goals{gap:19px;color:#395c52;font-size:var(--agenda-key);font-weight:500}
+.focus-goals>div{gap:4px;background:#e9eee8;padding:5px;border:1px solid #dde4dc;border-radius:14px}
+.focus-goals button{padding:.62em 1.28em;border-radius:10px;color:#48625a;white-space:nowrap;font-size:var(--agenda-key)}
+.focus-goals button:hover{color:var(--deep);background:#ffffff8f}
+.focus-goals button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:#14443a;box-shadow:0 3px 7px #072e2421}
+.mandate-board{
+ display:grid;grid-template-columns:minmax(345px,33.4%) minmax(0,1fr);gap:0;overflow:hidden;
+ border-radius:clamp(20px,1.5vw,30px);border:1px solid #d5dfd4;isolation:isolate;
+ background:#fff;box-shadow:0 4px 22px #233d2705;
+}
+.focus-files{position:relative;display:flex;flex-direction:column;isolation:isolate;padding:clamp(28px,2.4vw,62px) clamp(22px,2.62vw,54px) 0;
+ background:radial-gradient(ellipse at 72% 95%,#89986b2b,transparent 64%),repeating-linear-gradient(157deg,#0b462806 0 .8px,transparent .8px 4px),linear-gradient(123deg,#e8eee3,#d7e5dc 71%,#d3dfd5);
+ border-right:1px solid #d4dfd6;align-items:center}
+.focus-files:before{content:'';pointer-events:none;position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 112% 85%,transparent 0 11px,#fefff959 11.5px 12.1px,transparent 12.6px 13px);mask-image:linear-gradient(143deg,transparent 14%,black 85%);transform:rotate(5deg)}
+.focus-files .folio-cover{height:100%;max-width:436px;min-height:300px;flex:1}
+.focus-files .folio-band{max-height:85px;min-height:64px}
+.focus-files .folio-paper{animation:leaf-read .46s cubic-bezier(.15,.74,.2,1) backwards}
+@keyframes leaf-read{from{opacity:.7;transform:translateY(-12px) rotate(-2deg)}}
+.focus-index{justify-content:space-between;width:100%;max-width:450px;gap:5px;padding:clamp(16px,2vh,32px) 0}
+.focus-index button{white-space:nowrap;font-size:clamp(14px,.9vw,18px);gap:2px;color:#415e53;font-weight:500;position:relative;padding:.26em .34em;border-radius:6px}
+.focus-index button:hover{color:#064638;background:#ffffff70}
+.focus-index button[aria-pressed=true]{color:#064c42;font-weight:650}
+.focus-index button[aria-pressed=true]:after{content:'';width:46%;height:2px;border-radius:3px;background:currentColor;position:absolute;bottom:-2px;left:27%}
+.focus-proposal{padding:clamp(25px,2.13vw,50px) clamp(32px,3.22vw,78px);display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(14px,2.05vh,28px);background:linear-gradient(108deg,#fcfdfb,#fff 30%);animation:goal-change .43s cubic-bezier(.23,.82,.25,1) both}
+@keyframes goal-change{from{opacity:.26;transform:translateX(8px)}}
+.focus-proposal h2{font:700 clamp(27px,2.04vw,43px)/1.47 var(--serif);color:#123931;letter-spacing:.01em;text-wrap:balance}
+.focus-role .agent-who{margin-left:-4px}
+.focus-theory{color:var(--tea);font-size:var(--agenda-key);font-weight:550;background:#edf5ef;border-radius:9px;padding:7px 13px}
+.focus-theory:hover{background:#e0f1e5}
+.focus-insight{font-size:var(--agenda-text);line-height:1.74;color:#3e5750;margin-top:clamp(-15px,-.86vh,-5px);text-wrap:pretty}
+.brief-values{display:flex;align-items:stretch;border-top:1px solid #e2e8dd;border-bottom:1px solid #e2e8dd;padding:clamp(11px,1.7vh,24px) 0}
+.brief-values button{flex:1;align-items:flex-start;flex-direction:column;text-align:left;gap:1px;padding:0 1.4vw 0 0;position:relative;isolation:isolate}
+.brief-values button+button{border-left:1px solid #e5ebe2;padding-left:clamp(20px,2.12vw,45px)}
+.brief-values button:last-child{padding-right:0}
+.brief-values button:before{content:'';position:absolute;z-index:-1;inset:-6px 8px -6px 6px;border-radius:10px;transition:background .26s}
+.brief-values button:first-child:before{left:-9px}
+.brief-values button:hover:before{background:#e7f1e97a}
+.brief-values button>span,.brief-values small{font-size:var(--agenda-key);color:#526d62;font-weight:500}
+.brief-values small{font-size:clamp(14px,.98vw,19px);font-weight:450;line-height:1.46}
+.brief-values b{font-size:clamp(26px,1.91vw,42px);font-weight:560;letter-spacing:-.02em;color:#095b4d;line-height:1.4;font-variant-numeric:tabular-nums}
+.brief-values .alert b{color:#ab5126}
+.focus-guard button{text-align:left;color:#334f46;gap:10px;line-height:1.65;font-size:var(--agenda-text)}
+.focus-guard svg{color:#9d692a}
+.focus-guard button:hover{color:var(--tea)}
+.focus-footer{gap:22px;margin-top:auto}
+.focus-footer>.btn{font-size:var(--agenda-text)}
+.focus-proposal .assign-now{font-size:clamp(16px,1.04vw,22px);min-height:clamp(49px,5.8vh,66px);padding:9px 25px;border-radius:13px}
+.focus-proposal .assign-now:has(.office-emblem){padding:8px 24px 8px 14px;gap:11px}
+.desk-title{margin-top:clamp(23px,3.4vh,46px);gap:16px}
+.desk-title p{color:#176457;font-size:var(--agenda-key);line-height:1.5}
+.desk-title h2{flex:none}
+.desk-title button{flex:none;font-size:var(--agenda-key);color:var(--tea)}
+.agenda-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--agenda-gap,20px)}
+.agenda-ticket{position:relative;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:7px;border:1px solid var(--line);border-radius:17px;background:#fff;padding:clamp(18px,1.6vw,30px) clamp(14px,1.65vw,32px);text-align:left;min-height:clamp(106px,13vh,156px);overflow:hidden}
+.agenda-ticket:hover{border-color:#aac5b3;box-shadow:0 6px 18px #2546280a;transform:translateY(-2px)}
+.agenda-ticket[aria-pressed=true]{background:linear-gradient(117deg,#f8fdf8,#e9f4ea);border-color:#72a793;box-shadow:0 1px 4px #3751390b}
+.agenda-ticket .vignette{position:absolute;right:3%;width:24%;height:90%;top:5%;transition:transform .3s;pointer-events:none}
+.agenda-ticket .vignette>img,.agenda-ticket .vignette>svg{width:100%;height:100%;object-fit:contain}
+.agenda-ticket:hover .vignette{transform:translateY(-4px)}
+.agenda-item-head{gap:clamp(10px,.9vw,18px);max-width:81%;flex-wrap:wrap;row-gap:0}
+.agenda-item-head strong{font-family:var(--serif);font-size:clamp(21px,1.43vw,31px);color:#587568;font-weight:600}
+.agenda-item-head b{font-size:var(--agenda-text,17px);color:#194c41;white-space:nowrap}
+.agenda-item-head em{font-size:clamp(14px,.92vw,18px);font-style:normal;color:#577163}
+.agenda-item-action{font-size:clamp(17px,1.15vw,24px);font-weight:600;line-height:1.5;max-width:76%}
+.focus-desk .symbiosis{margin-top:40px}
+.flow-back{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:linear-gradient(132deg,#e8f3e9,#f6f8f1);padding:24px;border:1px solid #dae7d9;border-radius:18px}
+.back-figure{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap}
+.back-figure strong{font:700 clamp(20px,1.38vw,27px) var(--serif)}
+.back-figure span,.flow-back p,.back-next span{font-size:clamp(15px,.97vw,19px);color:#3f5a52}
+.back-next{display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:3px;margin-top:5px;width:100%;background:#fffffff0;border-radius:11px;border:1px solid #d9e6d8;padding:14px 18px;color:var(--deep)}
+.back-next:hover{box-shadow:0 5px 18px #16483b0d;border-color:#9cc3a9}
+@media(max-height:810px){
+ .focus-desk.page{padding-top:25px}
+ .focus-head{margin-bottom:17px}
+ .focus-goals>div{padding:4px}
+ .focus-goals button{padding:.53em 1.14em}
+ .focus-proposal{padding-top:20px;padding-bottom:22px;gap:12px}
+ .focus-role .office-emblem{width:43px;height:43px}
+ .focus-files{padding:25px 28px 0}
+ .focus-index{padding:14px 0}
+ .brief-values{padding:10px 0}
+ .desk-title{margin-top:22px;margin-bottom:12px}
+ .agenda-ticket{padding-block:12px;min-height:96px}
+ .focus-files .folio-cover{min-height:280px}
+}

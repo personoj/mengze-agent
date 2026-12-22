@@ -1,0 +1,25 @@
+node_modules/
+dist/
+data/
+tmp/
+cache/
+coverage/
+.env*
+apikey*
+*.log
+*.sqlite*
+*.local
+*.tsbuildinfo
+playwright-report/
+test-results/
+交付/
+
+__pycache__/
+*.pyc
+
+# Source-only checkout: local presentation assets and originals
+/public/flow/
+/public/gazette/
+/public/audio/
+/public/*.png
+/src/mengze/riverbank.png

@@ -1,0 +1,3 @@
+.pouch{position:relative;display:block;isolation:isolate;aspect-ratio:410/564;flex:none}
+.pouch canvas{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(4px 6px 5px #2826151b)}
+.pouch:after{content:'';position:absolute;z-index:-1;bottom:0;left:-1%;width:112%;height:10%;background:radial-gradient(ellipse at 50% 60%,#29221150,transparent 67%);transform:rotate(-1deg)}
